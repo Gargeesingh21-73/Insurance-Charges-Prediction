@@ -1,119 +1,93 @@
 # Insurance Charges Prediction using Multiple Linear Regression
 
-Author: Gargee Singh
+**Author:** Gargee Singh
 
-Registration Number: 23BCE11449
+**Registration Number:** 23BCE11449
 
-Application Number: IN26011964
+**Application Number:** IN26011964
 
-Batch Number: 1A
-Email ID:gargee.23bce11449@vitbhopal.ac.in
+**Batch Number:** 1A
+
+---
 
 ## Objective
 
-The primary objective of this project is to build a **Multiple Linear Regression** model to estimate individual medical insurance charges based on personal and health-related factors. The model analyzes demographic and health information to predict medical insurance costs and identify the major factors affecting insurance charges.
+This project aims to build a **Multiple Linear Regression** model to predict medical insurance charges using customer information such as age, gender, BMI, number of children, smoking status, and residential region. The project also analyzes how these factors influence insurance costs and evaluates the performance of the regression model.
 
 ---
 
 ## Dataset Link
 
-- **Source:** https://www.kaggle.com/datasets/mirichoi0218/insurance
-- **Target Variable:** `charges` (continuous numerical value representing medical insurance cost)
+**Medical Cost Personal Dataset (Kaggle)**
 
-### Features
-
-- **Numerical:**
-  - `age`
-  - `bmi`
-  - `children`
-
-- **Categorical:**
-  - `sex`
-  - `smoker`
-  - `region`
+https://www.kaggle.com/datasets/mirichoi0218/insurance
 
 ---
 
 ## Libraries Used
 
-- **pandas** – Data loading and preprocessing
-- **numpy** – Numerical computations
-- **scikit-learn**
-  - train_test_split
-  - LinearRegression
-  - Label Encoding / One-Hot Encoding
-  - Mean Absolute Error (MAE)
-  - Mean Squared Error (MSE)
-  - R² Score
-- **matplotlib** – Data visualization
-- **seaborn** – Visualization (optional)
+The following Python libraries were used to complete this project:
+
+- **Pandas** – Data loading and preprocessing
+- **NumPy** – Numerical computations
+- **Matplotlib** – Data visualization
+- **Scikit-learn**
+  - Train-test data splitting
+  - Multiple Linear Regression
+  - Model evaluation using MAE, MSE and R² Score
 
 ---
 
 ## Methodology
 
-### 1. Data Understanding
+### Data Exploration
 
-- Loaded the dataset using Pandas.
-- Displayed the first five records.
-- Identified numerical, categorical and target variables.
+- Imported the insurance dataset into Pandas.
+- Examined the first few records and dataset structure.
+- Identified numerical features, categorical features, and the target variable.
 
-### 2. Data Preprocessing
+### Data Preparation
 
-- Checked for missing values.
-- Encoded categorical features (`sex`, `smoker`, and `region`).
-- Split the dataset into **80% training** and **20% testing** sets.
+- Checked the dataset for missing values.
+- Converted categorical columns (`sex`, `smoker`, and `region`) into numerical format using encoding.
+- Divided the dataset into **80% training** data and **20% testing** data.
 
-### 3. Model Development
+### Model Building
 
-Built a **Multiple Linear Regression** model using the following features:
+- Selected **age**, **sex**, **BMI**, **children**, **smoker**, and **region** as the independent variables.
+- Used **charges** as the dependent variable.
+- Trained a Multiple Linear Regression model using the training dataset.
+- Generated predictions for the testing dataset.
 
-- Age
-- Sex
-- BMI
-- Children
-- Smoker
-- Region
+### Performance Evaluation
 
-Target variable:
-
-- Charges
-
-The model was trained on the training dataset and predictions were generated for the testing dataset.
-
-### 4. Model Evaluation
-
-The model was evaluated using:
+The trained model was evaluated using:
 
 - Mean Absolute Error (MAE)
 - Mean Squared Error (MSE)
 - R² Score
 
-An **Actual vs Predicted Charges Scatter Plot** was also created to visualize the prediction performance.
+An **Actual vs Predicted Charges** scatter plot was created to compare the model's predictions with the actual insurance charges.
 
 ---
 
 ## Results
 
-| Metric | Value |
-|---------|-------|
-| Mean Absolute Error (MAE) | 4186.51 |
-| Mean Squared Error (MSE) | 33635210.43 |
-| R² Score | 0.7833 |
+- **Mean Absolute Error (MAE):** 4186.51
+- **Mean Squared Error (MSE):** 33635210.43
+- **R² Score:** 0.7833
 
----
+### Key Findings
 
-## Observations
-
-- The model explains approximately **78%** of the variation in insurance charges.
-- Smoking status has the strongest impact on insurance charges, followed by age and BMI.
-- The scatter plot shows that most predictions are close to the actual values, although a few high-cost cases have larger prediction errors.
+- The model explains nearly **78%** of the variation in insurance charges.
+- Smoking status has the greatest influence on insurance costs.
+- Age and BMI also contribute significantly to the prediction of medical expenses.
 
 ---
 
 ## Conclusion
 
-This project successfully developed a Multiple Linear Regression model to predict medical insurance charges based on customer information. The results indicate that smoking status, age, and BMI are the most influential factors affecting insurance costs. The model achieved an R² score of approximately 0.78, indicating good predictive performance. However, Linear Regression assumes a linear relationship between features and the target variable, so it may not accurately capture complex non-linear patterns present in the data. More advanced models such as Random Forest or Gradient Boosting could further improve prediction accuracy.
+The Multiple Linear Regression model successfully predicts insurance charges with good overall accuracy. The evaluation metrics indicate that the selected features provide useful information for estimating medical expenses. Smoking status, age, and BMI were identified as the most influential factors affecting insurance costs. Although the model performs well, it assumes a linear relationship between the input variables and the target variable. Because real-world healthcare costs can involve more complex interactions, advanced machine learning algorithms such as Random Forest or Gradient Boosting could be explored in future work to improve prediction accuracy.
 
 ---
 
